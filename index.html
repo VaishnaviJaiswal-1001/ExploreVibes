@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExploreWorld - Discover Amazing Destinations</title>
+    <link rel="stylesheet" href="main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-globe-americas"></i>
+                <span>ExploreVibes</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#destinations" class="nav-link">Destinations</a>
+                <a href="#guides" class="nav-link">Guides</a>
+                <a href="#packages" class="nav-link">Packages</a>
+                <a href="#hotels" class="nav-link">Hotels</a>
+                <button class="btn-primary" onclick="openLoginModal()">Agency Login</button>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Next Adventure</h1>
+            <div><pre>Explore breathtaking destinations that inspire awe, 
+from mountains to hidden villages.
+Connect with local guides who share stories, 
+traditions, and hidden gems,turning your journey
+into an authentic experience.
+Together, these moments create unforgettable memories 
+sunsets, festivals, laughter, and adventures that stay with
+you forever, enriching your life beyond travel itself.</pre></div>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="locationSearch" placeholder="Where do you want to go?">
+                    <button class="search-btn" onclick="searchDestinations()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.0qPfBoq77ZP_FMh9TWUO7wHaEG?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Beautiful destination">
+        </div>
+    </section>
+
+    <!-- Quick Filters -->
+    <section class="quick-filters">
+        <div class="container">
+            <h2>Explore by Category</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Destinations</button>
+                <button class="filter-btn" data-filter="nature">Nature</button>
+                <button class="filter-btn" data-filter="cultural">Cultural</button>
+                <button class="filter-btn" data-filter="adventure">Adventure</button>
+                <button class="filter-btn" data-filter="beaches">Beaches</button>
+                <button class="filter-btn" data-filter="mountains">Mountains</button>
+                <button class="filter-btn" data-filter="mountains">Heritage</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourist Spots -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <h2>Popular Destinations</h2>
+            <div class="city-selector">
+                <select id="cityFilter" onchange="filterByCity()">
+                    <option value="all">All Cities</option>
+                    <option value="Vrindavan">Vrindavan</option>
+                    <option value="Varanasi">Varanasi</option>
+                    <option value="Agra">Agra</option>
+                    <option value="Kanpur">Kanpur</option>
+                    <option value="Lucknow">Lucknow</option>
+                </select>
+            </div>
+            <div class="spots-grid" id="spotsGrid">
+                <!-- Spots will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourist Guides -->
+    <section id="guides" class="guides">
+        <div class="container">
+            <h2>Meet Our Expert Guides</h2>
+            <div class="guides-grid" id="guidesGrid">
+                <!-- Guides will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Packages -->
+    <section id="packages" class="packages">
+        <div class="container">
+            <h2>Popular Tour Packages</h2>
+            <div class="packages-grid" id="packagesGrid">
+                <!-- Packages will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotels -->
+    <section id="hotels" class="hotels">
+        <div class="container">
+            <h2>Recommended Hotels</h2>
+            <div class="location-search">
+                <input type="text" id="hotelLocationSearch" placeholder="Enter location for nearby hotels">
+                <button onclick="searchHotels()">Find Hotels</button>
+            </div>
+            <div class="hotels-grid" id="hotelsGrid">
+                <!-- Hotels will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <i class="fas fa-robot"></i>
+            <span>Travel Assistant</span>
+            <button class="chatbot-toggle" onclick="toggleChatbot()">
+                <i class="fas fa-minus"></i>
+            </button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="bot-message">
+                <p>Hello! I'm your travel assistant. How can I help you plan your perfect trip?</p>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything about travel...">
+            <button onclick="sendMessage()">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <button class="chatbot-fab" onclick="toggleChatbot()">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Travel Agency Login</h3>
+                <span class="close" onclick="closeLoginModal()">&times;</span>
+            </div>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+                <p class="signup-link">Don't have an account? <a href="#" onclick="showSignup()">Sign up</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Destination Detail Modal -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content detail-modal">
+            <span class="close" onclick="closeDetailModal()">&times;</span>
+            <div id="detailContent">
+                <!-- Detail content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-globe-americas"></i> ExploreWorld</h4>
+                    <p>Your gateway to amazing travel experiences worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#guides">Guides</a></li>
+                        <li><a href="#packages">Packages</a></li>
+                        <li><a href="#hotels">Hotels</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone"></i> +91 638 201 8535</p>
+                    <p><i class="fas fa-envelope"></i> info@exploreworld.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ExploreWorld. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
